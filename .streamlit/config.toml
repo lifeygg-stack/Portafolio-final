@@ -1,0 +1,11 @@
+[theme]
+primaryColor = "#4DEEEA"
+backgroundColor = "#07111F"
+secondaryBackgroundColor = "#102A43"
+textColor = "#F2F5F7"
+font = "sans serif"
+
+[server]
+headless = true
+enableStaticServing = true
+port = 8501

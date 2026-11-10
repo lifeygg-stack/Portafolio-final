@@ -1,0 +1,14 @@
+# Entornos virtuales de Python
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs y temporales
+*.log
+.DS_Store
+Thumbs.db

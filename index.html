@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Universo de las Preguntas · Propuesta Didáctica de Ciencias Naturales</title>
+  <meta name="description" content="Propuesta didáctica interactiva de ciencias naturales y su didáctica para grados 9°, 10° y 11°. Simuladores de física y química, epistemología y cuaderno del explorador.">
+
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Hojas de estilo del sistema editorial -->
+  <link rel="stylesheet" href="src/styles/editorial.css">
+  <link rel="stylesheet" href="src/styles/simulators.css">
+</head>
+<body class="bg-[#07111F] text-[#F2F5F7] selection:bg-[#9B72CF] selection:text-white">
+
+  <!-- Barra de progreso de lectura superior -->
+  <div id="top-reading-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-[#4DEEEA] via-[#9B72CF] to-[#FFD166] z-50 shadow-[0_0_12px_#4DEEEA] transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- Navegación Fija Superior -->
+  <nav aria-label="Navegación principal" class="fixed top-1 left-0 right-0 z-40 bg-[#07111F]/90 backdrop-blur-xl border-b border-[#F2F5F7]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 overflow-x-auto hide-scrollbar whitespace-nowrap">
+      
+      <!-- Logotipo y Nombre del Proyecto -->
+      <a href="#hero" data-nav-view="editorial" class="font-display font-bold text-sm sm:text-base tracking-tight text-[#F2F5F7] flex items-center gap-2.5 shrink-0 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#4DEEEA] shadow-[0_0_10px_#4DEEEA] group-hover:scale-125 transition-transform"></span>
+        <span>EL UNIVERSO DE LAS PREGUNTAS</span>
+      </a>
+
+      <!-- Enlaces a Capítulos y Acceso al Laboratorio -->
+      <div class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm">
+        <a href="#cap1" data-nav-view="editorial" class="px-3 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#4DEEEA] hover:bg-[#102A43]/60 transition-all">
+          <span class="font-mono text-[11px] text-[#4DEEEA]/70 mr-1">01</span>Didáctica
+        </a>
+        <a href="#cap2" data-nav-view="editorial" class="px-3 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#4DEEEA] hover:bg-[#102A43]/60 transition-all">
+          <span class="font-mono text-[11px] text-[#4DEEEA]/70 mr-1">02</span>Caramelo
+        </a>
+        <a href="#cap3" data-nav-view="editorial" class="px-3 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#4DEEEA] hover:bg-[#102A43]/60 transition-all">
+          <span class="font-mono text-[11px] text-[#4DEEEA]/70 mr-1">03</span>Preguntas
+        </a>
+        <a href="#cap4" data-nav-view="editorial" class="px-3 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#4DEEEA] hover:bg-[#102A43]/60 transition-all">
+          <span class="font-mono text-[11px] text-[#4DEEEA]/70 mr-1">04</span>Visiones
+        </a>
+        <a href="#cap5" data-nav-view="editorial" class="px-3 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#4DEEEA] hover:bg-[#102A43]/60 transition-all">
+          <span class="font-mono text-[11px] text-[#4DEEEA]/70 mr-1">05</span>Salidas
+        </a>
+        <a href="#cap6" data-nav-view="editorial" class="px-3 py-1.5 rounded-full text-[#CBD5E1] hover:text-[#4DEEEA] hover:bg-[#102A43]/60 transition-all">
+          <span class="font-mono text-[11px] text-[#4DEEEA]/70 mr-1">06</span>Fronteras
+        </a>
+
+        <!-- Botón Destacado de Subpágina: Laboratorio 9°, 10° y 11° -->
+        <button data-nav-view="lab" class="ml-2 px-3.5 py-1.5 rounded-full bg-[#9B72CF]/20 border border-[#9B72CF] text-[#FFD166] hover:bg-[#9B72CF]/40 transition-all font-display font-semibold flex items-center gap-1.5">
+          <span>🔬</span>
+          <span>Laboratorio 9°-11°</span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Botón Flotante del Cuaderno del Explorador -->
+  <button id="open-notebook-btn" class="fixed bottom-6 right-6 z-40 bg-[#102A43]/95 hover:bg-[#163859] text-[#F2F5F7] border border-[#9B72CF]/60 px-4 py-3.5 rounded-full shadow-[0_10px_30px_rgba(155,114,207,0.4)] transition-all hover:scale-105 flex items-center gap-2.5 group" title="Abrir Cuaderno del Explorador">
+    <span class="text-[#4DEEEA] font-bold text-lg">📓</span>
+    <span class="font-display text-xs sm:text-sm font-semibold tracking-wide hidden sm:inline">Cuaderno del Explorador</span>
+    <span id="notebook-badge-count" class="font-mono text-xs bg-[#9B72CF] text-white px-2 py-0.5 rounded-full" style="display: none;">0</span>
+  </button>
+
+  <!-- Panel Lateral Deslizante: Cuaderno del Explorador -->
+  <aside id="notebook-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[#0B1D30]/95 backdrop-blur-2xl border-l border-[#4DEEEA]/25 z-50 shadow-2xl p-6 sm:p-8 flex flex-col transform translate-x-full transition-transform duration-300">
+    <div class="flex justify-between items-start pb-4 mb-5 border-b border-[#F2F5F7]/10">
+      <div>
+        <span class="type-label text-[#4DEEEA] block mb-1">Bitácora Personal de Campo</span>
+        <h2 class="font-display text-xl font-bold text-[#FFD166] flex items-center gap-2">
+          <span>✏️</span> Cuaderno del Explorador
+        </h2>
+      </div>
+      <button id="close-notebook-btn" class="p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-[#102A43]" aria-label="Cerrar cuaderno">
+        ✕
+      </button>
+    </div>
+
+    <!-- Lista de Notas Guardadas -->
+    <div id="notebook-notes-container" class="flex-1 overflow-y-auto pr-1 space-y-4">
+      <!-- Se puebla dinámicamente con JavaScript -->
+    </div>
+
+    <!-- Formulario para agregar nueva nota -->
+    <div class="mt-5 pt-4 border-t border-[#F2F5F7]/10 space-y-3">
+      <label class="type-label text-[#4DEEEA] block">Registrar nueva pregunta o hipótesis</label>
+      <textarea id="notebook-new-note-input" class="w-full bg-[#07111F] text-[#F2F5F7] placeholder-[#64748B] border border-[#4DEEEA]/30 rounded-xl p-3 text-sm focus:outline-none focus:border-[#4DEEEA] resize-none leading-relaxed" rows="3" placeholder="Anota una observación, pregunta o conclusión..."></textarea>
+      
+      <div class="flex gap-2">
+        <button id="save-new-note-btn" class="flex-1 bg-[#4DEEEA] text-[#07111F] font-display font-bold text-sm py-2.5 px-4 rounded-xl hover:bg-[#3bc2be] transition-colors flex items-center justify-center gap-2">
+          <span>💾</span> Guardar Anotación
+        </button>
+        <button id="export-notes-btn" class="bg-[#102A43] text-[#F2F5F7] border border-[#F2F5F7]/20 hover:border-[#4DEEEA] px-3.5 py-2.5 rounded-xl transition-colors" title="Exportar bitácora en texto (.txt)">
+          <span>⬇</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- VISTA 1: RECORRIDO EDITORIAL PRINCIPAL (6 CAPÍTULOS) -->
+  <!-- ======================================================== -->
+  <div id="view-editorial" class="relative">
+
+    <!-- PORTADA (HERO) -->
+    <section id="hero" class="relative min-h-screen pt-28 pb-20 px-4 sm:px-6 flex flex-col justify-between items-center overflow-hidden cosmic-grid-bg">
+      <div class="w-full max-w-5xl mx-auto relative z-10 my-auto text-center">
+        
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+          <span class="type-label text-[#4DEEEA] bg-[#102A43]/90 border border-[#4DEEEA]/30 px-3.5 py-1.5 rounded-full">
+            Propuesta Didáctica · Ciencias Naturales y su Didáctica
+          </span>
+          <span class="font-mono text-xs text-[#94A3B8] hidden sm:inline">
+            Universidad de Antioquia · Grados 9°, 10° y 11°
+          </span>
+        </div>
+
+        <h1 class="type-hero mb-6 bg-clip-text text-transparent bg-gradient-to-r from-[#F2F5F7] via-[#4DEEEA] to-[#9B72CF]">
+          EL UNIVERSO DE LAS PREGUNTAS
+        </h1>
+
+        <p class="type-section-subtitle text-[#FFD166] max-w-3xl mx-auto mb-10 font-normal">
+          Un recorrido por la didáctica de las ciencias naturales, las experiencias que nos transforman y las preguntas que nos enseñan a mirar el mundo de otra manera.
+        </p>
+
+        <!-- Bloque editorial en dos columnas -->
+        <div class="glass-card p-6 sm:p-8 md:p-10 max-w-4xl mx-auto mb-10 text-left border border-[#4DEEEA]/20">
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-[#F2F5F7]/10 pb-4 md:pb-0 md:pr-6">
+              <span class="type-label text-[#9B72CF] block mb-2">Premisa Central</span>
+              <p class="font-display text-xl font-semibold text-[#F2F5F7] leading-snug">
+                La ciencia comienza cuando dejamos de dar por obvio lo cotidiano y nos atrevemos a preguntar por qué.
+              </p>
+            </div>
+            <div class="md:col-span-8">
+              <p class="type-body text-[#CBD5E1]">
+                ¿Adónde va el agua de un charco cuando desaparece? ¿Quién mueve los planetas si nadie los está empujando? Lo cotidiano está lleno de fenómenos que parecen simples hasta que intentamos explicarlos. Este espacio reúne experiencias, modelos interactivos y preguntas para explorar cómo construimos conocimiento científico en el aula.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a href="#cap1" class="w-full sm:w-auto text-center bg-[#4DEEEA] text-[#07111F] font-display font-bold text-sm sm:text-base px-8 py-4 rounded-full shadow-[0_0_25px_rgba(77,238,234,0.35)] hover:shadow-[0_0_35px_rgba(77,238,234,0.6)] transition-all">
+            Comenzar la exploración
+          </a>
+          <button data-nav-view="lab" class="w-full sm:w-auto text-center bg-[#102A43] border border-[#9B72CF] text-[#FFD166] font-display font-semibold text-sm sm:text-base px-8 py-4 rounded-full hover:bg-[#9B72CF]/25 transition-all">
+            🔬 Entrar al Laboratorio de Física y Química (9°-11°)
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Desplazamiento guiado -->
+      <a href="#cap1" class="relative z-10 mt-12 flex flex-col items-center text-[#94A3B8] hover:text-[#4DEEEA] transition-colors">
+        <span class="type-label text-[11px]">Desliza para explorar</span>
+        <span class="mt-1 text-lg">↓</span>
+      </a>
+    </section>
+
+    <!-- CAPÍTULO I: DIDÁCTICA DE LAS CIENCIAS -->
+    <section id="cap1" class="py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+      <header class="identity-chapter mb-12 border-b border-[#F2F5F7]/10 pb-6">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="type-label text-[#07111F] bg-[#4DEEEA] px-3 py-1 rounded-full font-bold">Capítulo I</span>
+          <span class="type-label text-[#9B72CF] border border-[#9B72CF]/40 px-3 py-1 rounded-full">Epistemología y Enseñanza</span>
+        </div>
+        <h2 class="type-chapter-title mb-2">Aprender a mirar científicamente</h2>
+        <p class="type-section-subtitle text-[#CBD5E1]">De la memorización de fórmulas a la construcción activa de sentido</p>
+      </header>
+
+      <div class="editorial-intro-card p-6 sm:p-8 mb-16">
+        <p class="type-lead">
+          Enseñar ciencias implica crear situaciones en las que las personas puedan observar, preguntar, experimentar, contrastar explicaciones y construir conocimientos. La didáctica de las ciencias nos invita a pensar qué enseñamos, cómo lo hacemos y con qué propósitos formativos.
+        </p>
+      </div>
+
+      <!-- Diagrama de Nodos de Indagación y Panel Informativo -->
+      <div class="grid lg:grid-cols-12 gap-8 items-center mb-20">
+        
+        <!-- Nodos -->
+        <div class="lg:col-span-6 simulation-frame p-6 flex flex-col items-center justify-center min-h-[380px] relative">
+          <span class="type-label text-[#94A3B8] text-[10px] absolute top-4 left-4">FIG 1.1 · CICLO DE INDAGACIÓN</span>
+          
+          <div class="grid grid-cols-2 gap-4 w-full max-w-sm my-auto">
+            <button data-node-id="obs" class="p-4 rounded-2xl bg-[#07111F] border-2 border-[#4DEEEA]/50 hover:border-[#4DEEEA] text-left transition-all">
+              <span class="font-mono text-xs text-[#4DEEEA] block mb-1">01</span>
+              <span class="font-display font-bold text-sm block">Observar</span>
+            </button>
+            <button data-node-id="pre" class="p-4 rounded-2xl bg-[#07111F] border-2 border-[#FFD166]/50 hover:border-[#FFD166] text-left transition-all">
+              <span class="font-mono text-xs text-[#FFD166] block mb-1">02</span>
+              <span class="font-display font-bold text-sm block">Preguntar</span>
+            </button>
+            <button data-node-id="exp" class="p-4 rounded-2xl bg-[#07111F] border-2 border-[#9B72CF]/50 hover:border-[#9B72CF] text-left transition-all">
+              <span class="font-mono text-xs text-[#9B72CF] block mb-1">03</span>
+              <span class="font-display font-bold text-sm block">Experimentar</span>
+            </button>
+            <button data-node-id="expl" class="p-4 rounded-2xl bg-[#07111F] border-2 border-[#F2F5F7]/50 hover:border-[#F2F5F7] text-left transition-all">
+              <span class="font-mono text-xs text-[#F2F5F7] block mb-1">04</span>
+              <span class="font-display font-bold text-sm block">Explicar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel de Detalle del Nodo -->
+        <div id="cap1-node-details" class="lg:col-span-6 glass-card p-6 sm:p-8 min-h-[380px] flex flex-col justify-center">
+          <div class="border-b border-[#F2F5F7]/10 pb-4 mb-4">
+            <span class="type-label text-[#4DEEEA] block mb-1">FASE 01 · Acción Epistémica</span>
+            <h3 class="font-display text-2xl font-bold text-[#F2F5F7]">Observar</h3>
+          </div>
+          <p class="type-body text-[#F2F5F7] mb-4">Notar cómo una sombra cambia de longitud y ángulo durante el día.</p>
+          <div class="scientific-explanation-box p-4 border-l-4 border-l-[#FFD166]">
+            <span class="type-label text-[#FFD166] block mb-1">Pregunta Orientadora</span>
+            <p class="font-display text-base text-[#F2F5F7] font-medium">¿A qué se debe esta variación continua en la proyección de la luz?</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Progresión Didáctica: De la afirmación a la investigación -->
+      <div class="simulation-frame p-8 sm:p-10 text-center relative mb-16">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-4 border-b border-[#F2F5F7]/10">
+          <span class="type-label text-[#FFD166]">Laboratorio Didáctico · Transformación de preguntas</span>
+          <span id="inquiry-step-indicator" class="font-mono text-xs text-[#4DEEEA] bg-[#102A43] px-3 py-1 rounded-full border border-[#4DEEEA]/30">NIVEL: 01 / 05</span>
+        </div>
+
+        <p id="inquiry-progression-text" class="font-display text-2xl sm:text-3xl font-bold text-[#4DEEEA] max-w-3xl mx-auto my-6 leading-tight">
+          “El agua desapareció del charco”
+        </p>
+
+        <button id="inquiry-progression-btn" class="bg-[#4DEEEA]/20 border border-[#4DEEEA] text-[#4DEEEA] font-display font-semibold text-sm px-6 py-2.5 rounded-full hover:bg-[#4DEEEA] hover:text-[#07111F] transition-all">
+          Profundizar en la pregunta →
+        </button>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO II: EL CARAMELO ESCASO -->
+    <section id="cap2" class="py-24 px-4 sm:px-6 bg-gradient-to-b from-[#07111F] via-[#102A43]/40 to-[#07111F] border-y border-[#F2F5F7]/5">
+      <div class="max-w-6xl mx-auto">
+        <header class="identity-chapter mb-12 border-b border-[#F2F5F7]/10 pb-6">
+          <div class="flex flex-wrap items-center gap-3 mb-3">
+            <span class="type-label text-[#07111F] bg-[#4DEEEA] px-3 py-1 rounded-full font-bold">Capítulo II</span>
+            <span class="type-label text-[#FFD166] border border-[#FFD166]/40 px-3 py-1 rounded-full">Identidad y Mediación Pedagógica</span>
+          </div>
+          <h2 class="type-chapter-title mb-2">El caramelo escaso</h2>
+          <p class="type-section-subtitle text-[#CBD5E1]">Una chocolatina, una identidad y una forma de construir sentido</p>
+        </header>
+
+        <!-- Vitrina del caramelo -->
+        <div class="simulation-frame p-6 sm:p-8 flex flex-col items-center mb-12">
+          <div class="w-full flex items-center justify-between border-b border-[#F2F5F7]/10 pb-3 mb-6">
+            <span class="type-label text-[#FFD166]">ESPÉCIMEN #001 · ÁLBUM JET</span>
+            <span class="font-mono text-xs text-[#94A3B8]">REGISTRO ORIGINAL</span>
+          </div>
+
+          <div class="w-full max-w-4xl rounded-2xl overflow-hidden border border-[#FFD166]/30 bg-[#F8FAFC] p-2 flex items-center justify-center shadow-[0_0_40px_rgba(255,209,102,0.12)]">
+            <img src="assets/images/caramelo-escaso.jpg" alt="Registro original del caramelo escaso" class="w-full h-auto max-h-[480px] object-contain rounded-xl">
+          </div>
+
+          <p class="font-mono text-xs text-[#CBD5E1] mt-4">
+            Fotografía original recortada del caramelo escaso
+          </p>
+        </div>
+
+        <!-- Reflexión Pedagógica -->
+        <div class="glass-card p-6 sm:p-10 border border-[#FFD166]/20">
+          <span class="type-label text-[#FFD166] block mb-2">Análisis Didáctico</span>
+          <h3 class="font-display text-2xl font-bold text-[#F2F5F7] mb-4">Reflexión Pedagógica</h3>
+          <p class="type-body text-[#E2E8F0] mb-6">
+            El caramelo escaso fue una actividad que nos permitió construir un objeto propio a partir de una chocolatina JET, una frase característica y elementos de nuestra identidad. La experiencia mostró cómo aprendemos cuando relacionamos los contenidos escolares con nuestras vivencias y formas de interpretar el entorno.
+          </p>
+
+          <button id="toggle-caramelo-reflection-btn" class="bg-[#9B72CF] text-white font-display font-semibold text-sm px-6 py-3 rounded-xl hover:bg-[#8659c2] transition-colors">
+            Explorar la reflexión pedagógica
+          </button>
+
+          <div id="caramelo-reflection-box" class="hidden mt-6 identity-science p-6 border-l-4 border-l-[#9B72CF]">
+            <h4 class="font-display text-lg font-bold text-[#FFD166] mb-2">¿Cómo conecta esto con la didáctica de las ciencias?</h4>
+            <p class="type-body text-sm text-[#E2E8F0]">
+              Una actividad creativa estimula la participación y la expresión personal. El valor formativo de una propuesta didáctica radica en los propósitos con los que se diseñe y en las preguntas que suscite, utilizándola como puente hacia el pensamiento científico riguroso.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO III: PREGUNTAS OBVIAS, PERO LÓGICAS (SIMULADORES CORREGIDOS) -->
+    <section id="cap3" class="py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+      <header class="identity-chapter mb-12 border-b border-[#F2F5F7]/10 pb-6">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="type-label text-[#07111F] bg-[#4DEEEA] px-3 py-1 rounded-full font-bold">Capítulo III</span>
+          <span class="type-label text-[#4DEEEA] border border-[#4DEEEA]/40 px-3 py-1 rounded-full">Modelización Física y Fenómenos Cotidianos</span>
+        </div>
+        <h2 class="type-chapter-title mb-2">Preguntas obvias, pero lógicas</h2>
+        <p class="type-section-subtitle text-[#CBD5E1]">Las preguntas más sencillas esconden los problemas científicos más interesantes</p>
+      </header>
+
+      <div class="grid lg:grid-cols-2 gap-8 mb-16">
+        
+        <!-- SIMULADOR A: EVAPORACIÓN (ARREGLADO CON MOTOR CANVAS CONTINUO) -->
+        <div class="simulation-frame p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-[#F2F5F7]/10 pb-3 mb-4">
+              <div>
+                <span class="type-label text-[#4DEEEA] block mb-1">SIMULACIÓN 01 · FÍSICA Y QUÍMICA</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-[#F2F5F7]">Experimento A: El agua que se fue</h3>
+              </div>
+              <span class="control-badge">TASA DINÁMICA</span>
+            </div>
+
+            <p class="font-mono text-xs text-[#FFD166] bg-[#07111F]/80 p-3 rounded-lg border border-[#FFD166]/20 mb-4">
+              Pregunta: ¿El agua desapareció del charco o cambió de estado y se integró a la atmósfera?
+            </p>
+
+            <!-- Canvas del simulador de evaporación -->
+            <div class="relative rounded-xl overflow-hidden mb-4 border border-[#4DEEEA]/20">
+              <canvas id="evaporation-canvas" class="sim-canvas" height="260"></canvas>
+            </div>
+
+            <!-- Telemetría en vivo -->
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <div class="telemetry-card text-center">
+                <span class="telemetry-lbl block">Volumen líquido</span>
+                <span id="evap-telemetry-vol" class="telemetry-val">100%</span>
+              </div>
+              <div class="telemetry-card text-center">
+                <span class="telemetry-lbl block">Temperatura</span>
+                <span id="evap-telemetry-temp" class="telemetry-val">50 °C</span>
+              </div>
+              <div class="telemetry-card text-center">
+                <span class="telemetry-lbl block">Evaporación</span>
+                <span id="evap-telemetry-rate" class="telemetry-val">0.5 mL/min</span>
+              </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+              <button id="evap-play-btn" class="sim-btn-primary justify-center text-xs">▶ Iniciar</button>
+              <button id="evap-reset-btn" class="sim-btn-secondary justify-center text-xs">↺ Reiniciar</button>
+              <button id="evap-wind-btn" class="sim-btn-secondary justify-center text-xs">💨 Viento</button>
+              <button id="evap-mol-btn" class="sim-btn-secondary justify-center text-xs">🔬 Moléculas</button>
+            </div>
+
+            <div class="bg-[#07111F]/60 p-3 rounded-xl border border-[#F2F5F7]/10 mb-4">
+              <label class="font-mono text-xs text-[#CBD5E1] flex justify-between mb-1">
+                <span>Temperatura ambiental</span>
+                <span class="text-[#FFD166]">10 °C a 100 °C</span>
+              </label>
+              <input id="evap-temp-slider" type="range" min="10" max="100" value="50" class="sim-slider">
+            </div>
+          </div>
+
+          <div class="scientific-explanation-box p-4 text-xs sm:text-sm text-[#E2E8F0]">
+            <strong class="text-[#4DEEEA] block mb-1">Fundamento científico:</strong>
+            El agua pasa de fase líquida a gaseosa por evaporación superficial. Al elevar la temperatura, más moléculas adquieren la energía cinética requerida para romper los enlaces intermoleculares y escapar al aire.
+          </div>
+        </div>
+
+        <!-- SIMULADOR B: ÓRBITAS Y LEYES DE NEWTON (ARREGLADO CON VECTORES EN VIVO) -->
+        <div class="simulation-frame p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-[#F2F5F7]/10 pb-3 mb-4">
+              <div>
+                <span class="type-label text-[#9B72CF] block mb-1">SIMULACIÓN 02 · FÍSICA CLÁSICA</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-[#F2F5F7]">Experimento B: ¿Quién mueve los astros?</h3>
+              </div>
+              <span class="control-badge">TIEMPO REAL</span>
+            </div>
+
+            <p class="font-mono text-xs text-[#FFD166] bg-[#07111F]/80 p-3 rounded-lg border border-[#FFD166]/20 mb-4">
+              Pregunta: Si los planetas se mueven en el espacio, ¿alguien debe empujarlos continuamente?
+            </p>
+
+            <!-- Canvas del simulador de órbitas -->
+            <div class="relative rounded-xl overflow-hidden mb-4 border border-[#9B72CF]/20">
+              <canvas id="orbit-canvas" class="sim-canvas" height="280"></canvas>
+            </div>
+
+            <!-- Leyenda de vectores -->
+            <div class="flex flex-wrap gap-4 mb-3 text-xs font-mono text-[#CBD5E1]">
+              <span class="vector-pill"><span class="vector-dot bg-[#4DEEEA]"></span> Vector Velocidad (v)</span>
+              <span class="vector-pill"><span class="vector-dot bg-[#FFD166]"></span> Fuerza Gravitatoria (Fg)</span>
+            </div>
+
+            <!-- Estado físico -->
+            <p id="orbit-telemetry-status" class="font-mono text-xs text-[#FFD166] bg-[#07111F]/80 p-2.5 rounded-lg border border-[#FFD166]/25 mb-4">
+              Órbita circular estable: la fuerza centrípeta equilibra la aceleración de la gravedad.
+            </p>
+
+            <!-- Presets y controles -->
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button data-orbit-preset="circular" class="sim-btn-secondary text-xs py-1.5 px-3">Circular</button>
+              <button data-orbit-preset="elliptic" class="sim-btn-secondary text-xs py-1.5 px-3">Elíptica</button>
+              <button data-orbit-preset="escape" class="sim-btn-secondary text-xs py-1.5 px-3">Escape</button>
+              <button data-orbit-preset="fall" class="sim-btn-secondary text-xs py-1.5 px-3">Caída libre</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mb-4">
+              <button id="orbit-gravity-btn" class="sim-btn-accent text-xs justify-center">Desactivar gravedad (Inercia)</button>
+              <button id="orbit-vectors-btn" class="sim-btn-secondary text-xs justify-center">Alternar vectores</button>
+            </div>
+          </div>
+
+          <div class="scientific-explanation-box p-4 text-xs sm:text-sm text-[#E2E8F0]">
+            <strong class="text-[#FFD166] block mb-1">Primera Ley de Newton:</strong>
+            Un cuerpo no requiere una fuerza neta para continuar en movimiento con velocidad constante. La gravedad del Sol no empuja el planeta hacia adelante; curva continuamente su dirección hacia el centro. Si desactivas la gravedad, el planeta sale en línea recta tangencial.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Banner de Transición al Laboratorio de Secundaria (Grados 9, 10 y 11) -->
+      <div class="glass-card p-6 sm:p-8 border border-[#4DEEEA]/40 mb-16 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="type-label text-[#4DEEEA] block mb-1">Propuesta para Grados 9°, 10° y 11°</span>
+          <h3 class="font-display text-2xl font-bold text-[#F2F5F7] mb-2">Laboratorio de Simuladores de Física y Química</h3>
+          <p class="type-body text-sm text-[#CBD5E1]">
+            Accede a simuladores especializados de tiro parabólico, leyes de los gases, conservación de energía en montañas rusas, escala de pH y óptica de refracción.
+          </p>
+        </div>
+        <button data-nav-view="lab" class="shrink-0 bg-[#4DEEEA] text-[#07111F] font-display font-bold text-sm px-6 py-3.5 rounded-xl hover:bg-[#3bc2be] transition-colors">
+          Abrir Laboratorio Didáctico →
+        </button>
+      </div>
+
+      <!-- Acordeón de Preguntas Cotidianas -->
+      <div class="mb-12">
+        <h3 class="font-display text-2xl font-bold text-[#F2F5F7] mb-6 text-center">Otras preguntas cotidianas explicadas desde la ciencia</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+          
+          <div class="glass-card p-5 border border-[#F2F5F7]/10 rounded-xl">
+            <button data-faq-toggle class="w-full text-left flex justify-between items-center font-display font-semibold text-base text-[#F2F5F7]">
+              <span>¿Por qué el cielo es azul y no violeta?</span>
+              <span class="faq-arrow text-[#4DEEEA] transition-transform">▼</span>
+            </button>
+            <div class="hidden mt-3 pt-3 border-t border-[#F2F5F7]/10 text-sm text-[#CBD5E1] space-y-2">
+              <p>La atmósfera dispersa las longitudes de onda cortas por dispersión de Rayleigh. Aunque el violeta se dispersa más, el Sol emite menos violeta y los conos oculares responden con mayor sensibilidad al azul.</p>
+              <p class="font-mono text-xs text-[#FFD166]">Fórmula: Intensidad dispersada I ∝ 1/λ⁴.</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 border border-[#F2F5F7]/10 rounded-xl">
+            <button data-faq-toggle class="w-full text-left flex justify-between items-center font-display font-semibold text-base text-[#F2F5F7]">
+              <span>¿Por qué el metal se siente más frío que la madera?</span>
+              <span class="faq-arrow text-[#4DEEEA] transition-transform">▼</span>
+            </button>
+            <div class="hidden mt-3 pt-3 border-t border-[#F2F5F7]/10 text-sm text-[#CBD5E1] space-y-2">
+              <p>El metal tiene mayor conductividad térmica que la madera. Extrae calor de nuestros dedos con mayor rapidez, lo que nuestros termorreceptores registran como sensación de frío.</p>
+              <p class="font-mono text-xs text-[#FFD166]">Flujo térmico: q/A = -k·(dT/dx).</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 border border-[#F2F5F7]/10 rounded-xl">
+            <button data-faq-toggle class="w-full text-left flex justify-between items-center font-display font-semibold text-base text-[#F2F5F7]">
+              <span>¿Por qué el hielo flota en el agua?</span>
+              <span class="faq-arrow text-[#4DEEEA] transition-transform">▼</span>
+            </button>
+            <div class="hidden mt-3 pt-3 border-t border-[#F2F5F7]/10 text-sm text-[#CBD5E1] space-y-2">
+              <p>Al congelarse, los puentes de hidrógeno forman una red hexagonal abierta con mayor volumen que en estado líquido, por lo que su densidad disminuye a 0,92 g/cm³.</p>
+              <p class="font-mono text-xs text-[#FFD166]">Principio de Arquímedes: Fuerza de empuje = ρ_fluido · V_sumergido · g.</p>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 border border-[#F2F5F7]/10 rounded-xl">
+            <button data-faq-toggle class="w-full text-left flex justify-between items-center font-display font-semibold text-base text-[#F2F5F7]">
+              <span>¿Por qué no sentimos la rotación de la Tierra?</span>
+              <span class="faq-arrow text-[#4DEEEA] transition-transform">▼</span>
+            </button>
+            <div class="hidden mt-3 pt-3 border-t border-[#F2F5F7]/10 text-sm text-[#CBD5E1] space-y-2">
+              <p>Nos desplazamos junto con la superficie terrestre y la atmósfera a velocidad constante. La física establece que los sistemas inerciales no perciben velocidades uniformes compartidas, sino aceleraciones.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO IV: LAS VISIONES DE LA CIENCIA -->
+    <section id="cap4" class="py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+      <header class="identity-chapter mb-12 border-b border-[#F2F5F7]/10 pb-6">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="type-label text-[#07111F] bg-[#4DEEEA] px-3 py-1 rounded-full font-bold">Capítulo IV</span>
+          <span class="type-label text-[#9B72CF] border border-[#9B72CF]/40 px-3 py-1 rounded-full">Epistemología de la Ciencia</span>
+        </div>
+        <h2 class="type-chapter-title mb-2">Las visiones de la ciencia</h2>
+        <p class="type-section-subtitle text-[#CBD5E1]">¿La ciencia descubre, deduce o construye modelos explicativos del mundo?</p>
+      </header>
+
+      <div class="grid lg:grid-cols-12 gap-8 mb-12">
+        
+        <!-- Mapa de 4 enfoques -->
+        <div class="lg:col-span-7 simulation-frame p-6 flex flex-col justify-center min-h-[420px]">
+          <span class="type-label text-[#94A3B8] text-[10px] block mb-4">FIG 4.1 · MATRIZ EPISTEMOLÓGICA</span>
+          <div class="grid grid-cols-2 gap-4">
+            <button data-vision-id="pos" class="p-4 rounded-xl bg-[#07111F] border-2 border-[#4DEEEA]/50 hover:border-[#4DEEEA] text-left transition-all">
+              <span class="font-mono text-xs text-[#4DEEEA] block mb-1">ENFOQUE A</span>
+              <span class="font-display font-bold text-sm block">Visión positivista</span>
+              <span class="font-mono text-[10px] text-[#94A3B8]">Datos y observación</span>
+            </button>
+            <button data-vision-id="rac" class="p-4 rounded-xl bg-[#07111F] border-2 border-[#FFD166]/50 hover:border-[#FFD166] text-left transition-all">
+              <span class="font-mono text-xs text-[#FFD166] block mb-1">ENFOQUE B</span>
+              <span class="font-display font-bold text-sm block">Visión racionalista</span>
+              <span class="font-mono text-[10px] text-[#94A3B8]">Modelos y deducción</span>
+            </button>
+            <button data-vision-id="con" class="p-4 rounded-xl bg-[#07111F] border-2 border-[#9B72CF]/50 hover:border-[#9B72CF] text-left transition-all">
+              <span class="font-mono text-xs text-[#9B72CF] block mb-1">ENFOQUE C</span>
+              <span class="font-display font-bold text-sm block">Constructivismo</span>
+              <span class="font-mono text-[10px] text-[#94A3B8]">Ideas previas</span>
+            </button>
+            <button data-vision-id="soc" class="p-4 rounded-xl bg-[#07111F] border-2 border-[#F2F5F7]/50 hover:border-[#F2F5F7] text-left transition-all">
+              <span class="font-mono text-xs text-[#F2F5F7] block mb-1">ENFOQUE D</span>
+              <span class="font-display font-bold text-sm block">Constructivismo social</span>
+              <span class="font-mono text-[10px] text-[#94A3B8]">Comunidad y debate</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel de detalle de la visión -->
+        <div id="vision-details-panel" class="lg:col-span-5 flex flex-col justify-center min-h-[420px]">
+          <div class="glass-card p-6 border-t-4 border-t-[#4DEEEA]">
+            <span class="type-label text-[#4DEEEA] block mb-1">ENFOQUE A · Observación · Medición</span>
+            <h3 class="font-display text-2xl font-bold text-[#F2F5F7] mb-3">Visión positivista</h3>
+            <p class="type-body text-[#F2F5F7] mb-4">Sostiene que el conocimiento científico se deriva de observaciones directas, mediciones rigurosas y regularidades en los datos.</p>
+            <div class="bg-[#07111F]/80 p-4 rounded-xl border-l-4 border-l-[#4DEEEA] mb-4">
+              <span class="type-label text-[10px] text-[#94A3B8] block mb-1">Ejemplo en el aula</span>
+              <p class="text-xs sm:text-sm text-[#E2E8F0]">Medir con precisión la temperatura y la masa de agua evaporada a intervalos de 5 minutos.</p>
+            </div>
+            <div class="bg-[#FFD166]/10 p-4 rounded-xl border border-[#FFD166]/30 text-xs text-[#E2E8F0]">
+              <strong class="text-[#FFD166] block mb-1">Matiz Epistemológico:</strong> La ciencia requiere marcos conceptuales previos para interpretar qué significan los números registrados.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CAPÍTULO V: LAS SALIDAS PEDAGÓGICAS -->
+    <section id="cap5" class="py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+      <header class="identity-chapter mb-12 border-b border-[#F2F5F7]/10 pb-6">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="type-label text-[#07111F] bg-[#4DEEEA] px-3 py-1 rounded-full font-bold">Capítulo V</span>
+          <span class="type-label text-[#FFD166] border border-[#FFD166]/40 px-3 py-1 rounded-full">Contextos no formales y campo</span>
+        </div>
+        <h2 class="type-chapter-title mb-2">Las salidas</h2>
+        <p class="type-section-subtitle text-[#CBD5E1]">La ciencia ocurre también fuera del salón de clases</p>
+      </header>
+
+      <div class="space-y-12">
+        
+        <!-- Museo Universitario -->
+        <div class="glass-card p-6 sm:p-8 border-l-4 border-l-[#4DEEEA]">
+          <span class="type-label text-[#4DEEEA] block mb-1">EXPEDICIÓN 01 · MUSEO UNIVERSITARIO (MUUA)</span>
+          <h3 class="font-display text-2xl font-bold text-[#F2F5F7] mb-3">Museo de la Universidad de Antioquia</h3>
+          <p class="type-body text-[#E2E8F0] mb-4">
+            Visitar un museo permite encontrarse con piezas y testimonios materiales que convierten conceptos abstractos en observaciones directas. Desde la física y la química, una exposición abre preguntas sobre la degradación de materiales, la óptica de la iluminación y la preservación del patrimonio.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm text-[#CBD5E1] bg-[#07111F]/70 p-4 rounded-xl border border-[#F2F5F7]/10">
+            <div>
+              <strong class="text-[#4DEEEA] block mb-1">Interacción luz-materia:</strong>
+              Analizar cómo la longitud de onda de las lámparas afecta los pigmentos antiguos.
+            </div>
+            <div>
+              <strong class="text-[#4DEEEA] block mb-1">Estructura de materiales:</strong>
+              Comparar la resistencia a la corrosión de cerámicas y aleaciones metálicas prehispánicas.
+            </div>
+          </div>
+        </div>
+
+        <!-- Parque de la Conservación -->
+        <div class="glass-card p-6 sm:p-8 border-l-4 border-l-[#FFD166]">
+          <span class="type-label text-[#FFD166] block mb-1">EXPEDICIÓN 02 · BIOMECÁNICA Y ECOSISTEMAS</span>
+          <h3 class="font-display text-2xl font-bold text-[#F2F5F7] mb-3">Parque de la Conservación</h3>
+          <p class="type-body text-[#E2E8F0] mb-4">
+            Observar organismos vivos muestra cómo los principios físicos se manifiestan en la biología. El desplazamiento animal implica fuerzas y palancas; el aislamiento térmico regula la temperatura interna; y la percepción depende de ondas acústicas y electromagnéticas.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm text-[#CBD5E1] bg-[#07111F]/70 p-4 rounded-xl border border-[#F2F5F7]/10">
+            <div>
+              <strong class="text-[#FFD166] block mb-1">Biomecánica y vectores de fuerza:</strong>
+              Estudiar cómo la anatomía de extremidades optimiza el salto y la carrera.
+            </div>
+            <div>
+              <strong class="text-[#FFD166] block mb-1">Termorregulación biológica:</strong>
+              Comprender el intercambio de calor por conducción y radiación en reptiles y aves.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CAPÍTULO VI: EL LABORATORIO DE PREGUNTAS -->
+    <section id="cap6" class="py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+      <header class="identity-chapter mb-12 border-b border-[#F2F5F7]/10 pb-6">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="type-label text-[#07111F] bg-[#4DEEEA] px-3 py-1 rounded-full font-bold">Capítulo VI</span>
+          <span class="type-label text-[#9B72CF] border border-[#9B72CF]/40 px-3 py-1 rounded-full">Fronteras del Conocimiento</span>
+        </div>
+        <h2 class="type-chapter-title mb-2">El laboratorio de preguntas</h2>
+        <p class="type-section-subtitle text-[#CBD5E1]">Preguntas profundas sobre física, química y filosofía sin respuestas inmediatas</p>
+      </header>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        
+        <div data-frontier-id="FIS-01" class="glass-card p-6 cursor-pointer hover:border-[#4DEEEA] transition-all">
+          <span class="type-label text-[#4DEEEA] block mb-2 font-mono">Física · FIS-01</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-[#F2F5F7] mb-3">
+            ¿Por qué los procesos macroscópicos tienen una dirección temporal definida si las leyes microscópicas son reversibles?
+          </h3>
+          <span class="font-mono text-xs text-[#4DEEEA]">Abrir expediente →</span>
+        </div>
+
+        <div data-frontier-id="QUI-01" class="glass-card p-6 cursor-pointer hover:border-[#FFD166] transition-all">
+          <span class="type-label text-[#FFD166] block mb-2 font-mono">Química · QUI-01</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-[#F2F5F7] mb-3">
+            ¿En qué punto una red de reacciones químicas pasa a considerarse un sistema vivo autónomo?
+          </h3>
+          <span class="font-mono text-xs text-[#FFD166]">Abrir expediente →</span>
+        </div>
+
+        <div data-frontier-id="COS-01" class="glass-card p-6 cursor-pointer hover:border-[#9B72CF] transition-all">
+          <span class="type-label text-[#9B72CF] block mb-2 font-mono">Cosmología · COS-01</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-[#F2F5F7] mb-3">
+            ¿Cuál es la naturaleza física de la materia oscura y la energía oscura que componen el 95% del universo?
+          </h3>
+          <span class="font-mono text-xs text-[#9B72CF]">Abrir expediente →</span>
+        </div>
+
+        <div data-frontier-id="EPI-01" class="glass-card p-6 cursor-pointer hover:border-[#F2F5F7] transition-all">
+          <span class="type-label text-[#F2F5F7] block mb-2 font-mono">Epistemología · EPI-01</span>
+          <h3 class="font-display text-lg sm:text-xl font-bold text-[#F2F5F7] mb-3">
+            ¿Puede todo fenómeno natural comprobarse mediante experimentos directos en un laboratorio?
+          </h3>
+          <span class="font-mono text-xs text-[#CBD5E1]">Abrir expediente →</span>
+        </div>
+
+      </div>
+
+      <!-- Modal de Expediente de Investigación -->
+      <div id="frontier-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#07111F]/85 backdrop-blur-md">
+        <div class="bg-[#0B1D30] border border-[#4DEEEA]/40 rounded-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative">
+          <button id="close-frontier-modal-btn" class="absolute top-5 right-5 text-[#94A3B8] hover:text-white p-1.5 rounded-lg bg-[#07111F]/60">✕</button>
+          <div id="frontier-modal-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE EDITORIAL -->
+    <footer class="py-24 px-4 sm:px-6 bg-gradient-to-t from-[#07111F] via-[#102A43]/70 to-[#07111F] border-t border-[#F2F5F7]/10 text-center">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="type-chapter-title mb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#F2F5F7] via-[#4DEEEA] to-[#9B72CF]">
+          Una pregunta nunca es solamente una pregunta
+        </h2>
+        <p class="type-body text-[#CBD5E1] mx-auto mb-10">
+          Aprender ciencias es aprender a mirar dos veces. Detrás de un charco que se evapora hay transformaciones de la materia; detrás del giro planetario operan leyes físicas; y en cada pregunta genuina reside el impulso del conocimiento.
+        </p>
+
+        <div class="glass-card p-6 border-l-4 border-l-[#9B72CF] max-w-2xl mx-auto text-left">
+          <p class="type-quote text-[#F2F5F7] mb-2">
+            “El universo está lleno de respuestas esperando a personas que aprendan a formular preguntas.”
+          </p>
+          <span class="font-mono text-xs text-[#4DEEEA]">— Ciencias Naturales y su Didáctica · Universidad de Antioquia</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- VISTA 2: LABORATORIO DIDÁCTICO DE FÍSICA Y QUÍMICA (9°, 10°, 11°) -->
+  <!-- ======================================================== -->
+  <div id="view-laboratory" class="hidden min-h-screen pt-24 pb-20 px-4 sm:px-6 max-w-7xl mx-auto">
+    
+    <!-- Encabezado del Laboratorio -->
+    <div class="mb-10 pb-6 border-b border-[#F2F5F7]/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <button data-nav-view="editorial" class="font-mono text-xs text-[#4DEEEA] hover:underline flex items-center gap-1">
+            ← Volver al Recorrido Editorial
+          </button>
+        </div>
+        <h1 class="type-chapter-title text-2xl sm:text-4xl text-[#F2F5F7]">
+          Laboratorio de Simuladores de Física y Química
+        </h1>
+        <p class="type-section-subtitle text-sm sm:text-base text-[#CBD5E1] mt-1">
+          Propuesta didáctica interactiva orientada a estándares de educación secundaria en Grados 9°, 10° y 11°
+        </p>
+      </div>
+
+      <!-- Filtro por Grado Escolar -->
+      <div class="flex items-center gap-2">
+        <button data-grade-tab="all" class="grade-tab active">Todos</button>
+        <button data-grade-tab="9°" class="grade-tab">Grado 9°</button>
+        <button data-grade-tab="10°" class="grade-tab">Grado 10°</button>
+        <button data-grade-tab="11°" class="grade-tab">Grado 11°</button>
+      </div>
+    </div>
+
+    <!-- Menú Horizontal de Selección de Simulador -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-10">
+      
+      <button data-select-lab-sim="projectile" data-lab-sim-card data-lab-grade="10°" class="p-3.5 rounded-xl bg-[#0B1D30] border-2 border-[#4DEEEA] text-left transition-all hover:border-[#4DEEEA]">
+        <span class="type-label text-[10px] text-[#4DEEEA] block">Física · 10°</span>
+        <strong class="font-display text-sm text-[#F2F5F7] block truncate">Tiro Parabólico</strong>
+        <span class="font-mono text-[10px] text-[#94A3B8]">Cinemática 2D y balística</span>
+      </button>
+
+      <button data-select-lab-sim="gas-laws" data-lab-sim-card data-lab-grade="9° 10°" class="p-3.5 rounded-xl bg-[#0B1D30] border-2 border-[#F2F5F7]/15 text-left transition-all hover:border-[#4DEEEA]">
+        <span class="type-label text-[10px] text-[#FFD166] block">Física/Química · 9°-10°</span>
+        <strong class="font-display text-sm text-[#F2F5F7] block truncate">Gases y Pistón</strong>
+        <span class="font-mono text-[10px] text-[#94A3B8]">Leyes de Boyle y Charles</span>
+      </button>
+
+      <button data-select-lab-sim="energy-rollercoaster" data-lab-sim-card data-lab-grade="10° 11°" class="p-3.5 rounded-xl bg-[#0B1D30] border-2 border-[#F2F5F7]/15 text-left transition-all hover:border-[#4DEEEA]">
+        <span class="type-label text-[10px] text-[#9B72CF] block">Física · 10°-11°</span>
+        <strong class="font-display text-sm text-[#F2F5F7] block truncate">Montaña Rusa</strong>
+        <span class="font-mono text-[10px] text-[#94A3B8]">Conservación de energía</span>
+      </button>
+
+      <button data-select-lab-sim="ph-scale" data-lab-sim-card data-lab-grade="10° 11°" class="p-3.5 rounded-xl bg-[#0B1D30] border-2 border-[#F2F5F7]/15 text-left transition-all hover:border-[#4DEEEA]">
+        <span class="type-label text-[10px] text-[#4DEEEA] block">Química · 10°-11°</span>
+        <strong class="font-display text-sm text-[#F2F5F7] block truncate">Escala de pH</strong>
+        <span class="font-mono text-[10px] text-[#94A3B8]">Neutralización ácido-base</span>
+      </button>
+
+      <button data-select-lab-sim="snell-optics" data-lab-sim-card data-lab-grade="9° 11°" class="p-3.5 rounded-xl bg-[#0B1D30] border-2 border-[#F2F5F7]/15 text-left transition-all hover:border-[#4DEEEA]">
+        <span class="type-label text-[10px] text-[#FFD166] block">Física · 9° y 11°</span>
+        <strong class="font-display text-sm text-[#F2F5F7] block truncate">Ley de Snell</strong>
+        <span class="font-mono text-[10px] text-[#94A3B8]">Refracción y fibra óptica</span>
+      </button>
+
+    </div>
+
+    <!-- PANELES DE CADA SIMULADOR DEL LABORATORIO -->
+
+    <!-- PANEL 1: TIRO PARABÓLICO (GRADO 10°) -->
+    <div id="lab-panel-projectile" class="lab-sim-panel space-y-8">
+      <div class="simulation-frame p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between border-b border-[#F2F5F7]/10 pb-4 mb-5 gap-3">
+          <div>
+            <span class="type-label text-[#4DEEEA] block mb-1">MÓDULO DE FÍSICA · GRADO 10° · MECÁNICA CLÁSICA</span>
+            <h2 class="font-display text-2xl font-bold text-[#F2F5F7]">Tiro Parabólico y Cinemática en Dos Dimensiones</h2>
+          </div>
+          <span class="control-badge">CINEMÁTICA 2D</span>
+        </div>
+
+        <p class="font-mono text-xs sm:text-sm text-[#FFD166] bg-[#07111F]/80 p-3 rounded-lg border border-[#FFD166]/20 mb-6">
+          Pregunta orientadora: ¿Con qué ángulo se logra el máximo alcance en ausencia de aire y cómo altera la trayectoria la fricción aerodinámica?
+        </p>
+
+        <!-- Canvas -->
+        <div class="rounded-xl overflow-hidden border border-[#4DEEEA]/20 mb-6">
+          <canvas id="projectile-canvas" class="sim-canvas" height="300"></canvas>
+        </div>
+
+        <!-- Telemetría en vivo -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Ángulo de tiro</span>
+            <span id="proj-telemetry-angle" class="telemetry-val">45°</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Altura máxima (H)</span>
+            <span id="proj-telemetry-hmax" class="telemetry-val">0.0 m</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Alcance (X_max)</span>
+            <span id="proj-telemetry-dist" class="telemetry-val">0.0 m</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Tiempo de vuelo</span>
+            <span id="proj-telemetry-time" class="telemetry-val">0.00 s</span>
+          </div>
+        </div>
+
+        <!-- Controles deslizantes -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Ángulo: 10° a 85°</label>
+            <input id="proj-angle-slider" type="range" min="10" max="85" value="45" class="sim-slider">
+          </div>
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Rapidez v₀: 5 a 40 m/s</label>
+            <input id="proj-speed-slider" type="range" min="5" max="40" value="20" class="sim-slider">
+          </div>
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Gravedad g: 1.6 a 24.8 m/s²</label>
+            <input id="proj-grav-slider" type="range" min="1.6" max="24.8" step="0.2" value="9.8" class="sim-slider">
+          </div>
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Fricción aire k: 0 a 0.08</label>
+            <input id="proj-drag-slider" type="range" min="0" max="0.08" step="0.01" value="0" class="sim-slider">
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <button id="proj-fire-btn" class="sim-btn-primary">🚀 Disparar proyectil</button>
+          <button id="proj-clear-btn" class="sim-btn-secondary">↺ Limpiar lienzo</button>
+        </div>
+      </div>
+
+      <!-- Ficha didáctica curricular -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="scientific-explanation-box p-6">
+          <h4 class="font-display text-lg font-bold text-[#4DEEEA] mb-2">Fundamento Físico y Fórmulas</h4>
+          <p class="type-body text-sm text-[#E2E8F0] mb-3">
+            El tiro parabólico descompone el movimiento en dos ejes: en X avanza a velocidad constante vx = v₀·cos(θ); en Y experimenta aceleración gravitacional vy = v₀·sin(θ) - g·t.
+          </p>
+          <div class="space-y-1 font-mono text-xs text-[#FFD166] bg-[#07111F]/70 p-3 rounded-lg border border-[#FFD166]/20">
+            <div>• Alcance: R = (v₀² · sin(2θ)) / g</div>
+            <div>• Altura máxima: H = (v₀² · sin²(θ)) / (2g)</div>
+            <div>• Tiempo de vuelo: t = (2 · v₀ · sin(θ)) / g</div>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 border-l-4 border-l-[#FFD166]">
+          <h4 class="font-display text-lg font-bold text-[#FFD166] mb-2">Retos Didácticos para el Aula</h4>
+          <ul class="text-xs sm:text-sm text-[#E2E8F0] space-y-2 list-disc list-inside">
+            <li>Lanza a 30° y luego a 60° con la misma rapidez. ¿Por qué caen en el mismo punto horizontal?</li>
+            <li>Añade resistencia del aire (k = 0.04). ¿Cuál es ahora el ángulo de alcance máximo?</li>
+            <li>Compara el disparo en la Tierra (9.8 m/s²) y en la Luna (1.6 m/s²).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: GASES IDEALES Y PISTÓN (GRADOS 9° Y 10°) -->
+    <div id="lab-panel-gas-laws" class="lab-sim-panel hidden space-y-8">
+      <div class="simulation-frame p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between border-b border-[#F2F5F7]/10 pb-4 mb-5 gap-3">
+          <div>
+            <span class="type-label text-[#FFD166] block mb-1">MÓDULO DE FÍSICA Y QUÍMICA · GRADOS 9° Y 10° · TERMODINÁMICA</span>
+            <h2 class="font-display text-2xl font-bold text-[#F2F5F7]">Leyes de los Gases y Modelo Cinético Molecular</h2>
+          </div>
+          <span class="control-badge">P·V = n·R·T</span>
+        </div>
+
+        <p class="font-mono text-xs sm:text-sm text-[#FFD166] bg-[#07111F]/80 p-3 rounded-lg border border-[#FFD166]/20 mb-6">
+          Pregunta orientadora: Si reducimos el volumen de un gas a la mitad a temperatura constante, ¿por qué la presión se duplica a nivel microscópico?
+        </p>
+
+        <!-- Canvas -->
+        <div class="rounded-xl overflow-hidden border border-[#FFD166]/20 mb-6">
+          <canvas id="gas-canvas" class="sim-canvas" height="280"></canvas>
+        </div>
+
+        <!-- Telemetría en vivo -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Presión (P)</span>
+            <span id="gas-telemetry-press" class="telemetry-val">1.00 atm</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Volumen (V)</span>
+            <span id="gas-telemetry-vol" class="telemetry-val">6.0 L</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Temperatura (T)</span>
+            <span id="gas-telemetry-temp" class="telemetry-val">300 K</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Moléculas (N)</span>
+            <span id="gas-telemetry-count" class="telemetry-val">50</span>
+          </div>
+        </div>
+
+        <!-- Controles deslizantes -->
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Volumen: 2.0 a 10.0 L</label>
+            <input id="gas-vol-slider" type="range" min="2" max="10" step="0.5" value="6" class="sim-slider">
+          </div>
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Temperatura: 150 a 600 K</label>
+            <input id="gas-temp-slider" type="range" min="150" max="600" step="10" value="300" class="sim-slider">
+          </div>
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Moléculas N: 20 a 100</label>
+            <input id="gas-count-slider" type="range" min="20" max="100" step="5" value="50" class="sim-slider">
+          </div>
+        </div>
+      </div>
+
+      <!-- Ficha didáctica curricular -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="scientific-explanation-box p-6">
+          <h4 class="font-display text-lg font-bold text-[#FFD166] mb-2">Fundamento Químico y Físico</h4>
+          <p class="type-body text-sm text-[#E2E8F0] mb-3">
+            La presión es la fuerza media de los choques elásticos moleculares por unidad de superficie. Al comprimir el gas a la mitad de su volumen, las partículas chocan con el doble de frecuencia contra las paredes.
+          </p>
+          <div class="space-y-1 font-mono text-xs text-[#4DEEEA] bg-[#07111F]/70 p-3 rounded-lg border border-[#4DEEEA]/20">
+            <div>• Ley de Boyle (T constante): P₁ · V₁ = P₂ · V₂</div>
+            <div>• Ley de Gay-Lussac (V constante): P₁ / T₁ = P₂ / T₂</div>
+            <div>• Ley de Charles (P constante): V₁ / T₁ = V₂ / T₂</div>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 border-l-4 border-l-[#4DEEEA]">
+          <h4 class="font-display text-lg font-bold text-[#4DEEEA] mb-2">Retos Didácticos para el Aula</h4>
+          <ul class="text-xs sm:text-sm text-[#E2E8F0] space-y-2 list-disc list-inside">
+            <li>Fija la temperatura en 300 K y reduce el volumen de 8 L a 4 L. ¿Qué valor marca el manómetro?</li>
+            <li>Aumenta la temperatura al doble manteniendo el volumen constante. ¿Qué ocurre con la energía cinética?</li>
+            <li>¿Por qué se desinfla ligeramente un balón al dejarlo a la intemperie en una noche fría?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: CONSERVACIÓN DE ENERGÍA Y MONTAÑA RUSA (GRADOS 10° Y 11°) -->
+    <div id="lab-panel-energy-rollercoaster" class="lab-sim-panel hidden space-y-8">
+      <div class="simulation-frame p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between border-b border-[#F2F5F7]/10 pb-4 mb-5 gap-3">
+          <div>
+            <span class="type-label text-[#9B72CF] block mb-1">MÓDULO DE FÍSICA · GRADOS 10° Y 11° · TRABAJO Y ENERGÍA</span>
+            <h2 class="font-display text-2xl font-bold text-[#F2F5F7]">Conservación de la Energía Mecánica y Montaña Rusa</h2>
+          </div>
+          <span class="control-badge">E_total = Ec + Ep + Et</span>
+        </div>
+
+        <p class="font-mono text-xs sm:text-sm text-[#FFD166] bg-[#07111F]/80 p-3 rounded-lg border border-[#FFD166]/20 mb-6">
+          Pregunta orientadora: ¿Por qué la primera colina de una montaña rusa siempre debe ser la más alta si no cuenta con motores adicionales durante el trayecto?
+        </p>
+
+        <!-- Canvas -->
+        <div class="rounded-xl overflow-hidden border border-[#9B72CF]/20 mb-6">
+          <canvas id="energy-canvas" class="sim-canvas" height="280"></canvas>
+        </div>
+
+        <!-- Telemetría en vivo -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Energía Cinética (Ec)</span>
+            <span id="energy-telemetry-ec" class="telemetry-val">0 kJ</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Energía Potencial (Ep)</span>
+            <span id="energy-telemetry-ep" class="telemetry-val">98 kJ</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Energía Total</span>
+            <span id="energy-telemetry-etot" class="telemetry-val">98 kJ</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Rapidez instantánea</span>
+            <span id="energy-telemetry-speed" class="telemetry-val">0.0 m/s</span>
+          </div>
+        </div>
+
+        <!-- Controles deslizantes -->
+        <div class="grid sm:grid-cols-2 gap-4 mb-6">
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Masa del carro: 100 a 800 kg</label>
+            <input id="energy-mass-slider" type="range" min="100" max="800" step="50" value="400" class="sim-slider">
+          </div>
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Fricción con rieles: 0% a 4%</label>
+            <input id="energy-friction-slider" type="range" min="0" max="0.04" step="0.005" value="0" class="sim-slider">
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <button id="energy-play-btn" class="sim-btn-primary">❚❚ Pausar</button>
+          <button id="energy-reset-btn" class="sim-btn-secondary">↺ Reiniciar posición</button>
+        </div>
+      </div>
+
+      <!-- Ficha didáctica curricular -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="scientific-explanation-box p-6">
+          <h4 class="font-display text-lg font-bold text-[#9B72CF] mb-2">Transformación de Energía</h4>
+          <p class="type-body text-sm text-[#E2E8F0] mb-3">
+            En un sistema conservativo sin fricción, la suma de energía cinética y potencial permanece constante. Al descender por la pista, la altura se convierte en rapidez: Ep se transforma en Ec.
+          </p>
+          <div class="space-y-1 font-mono text-xs text-[#FFD166] bg-[#07111F]/70 p-3 rounded-lg border border-[#FFD166]/20">
+            <div>• E_cinética = 1/2 · m · v²</div>
+            <div>• E_potencial = m · g · h</div>
+            <div>• Con rozamiento: E_total = Ec + Ep + E_térmica (disipada)</div>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 border-l-4 border-l-[#9B72CF]">
+          <h4 class="font-display text-lg font-bold text-[#9B72CF] mb-2">Retos Didácticos para el Aula</h4>
+          <ul class="text-xs sm:text-sm text-[#E2E8F0] space-y-2 list-disc list-inside">
+            <li>Observa las barras en el valle más bajo. ¿Cuánto vale la energía potencial allí?</li>
+            <li>Activa la fricción al 2%. ¿Qué ocurre con la barra de energía térmica en cada oscilación?</li>
+            <li>Calcula la rapidez teórica usando v = √(2·g·h) y compárala con el valor del simulador.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: ESCALA DE pH Y NEUTRALIZACIÓN (QUÍMICA 10° Y 11°) -->
+    <div id="lab-panel-ph-scale" class="lab-sim-panel hidden space-y-8">
+      <div class="simulation-frame p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between border-b border-[#F2F5F7]/10 pb-4 mb-5 gap-3">
+          <div>
+            <span class="type-label text-[#4DEEEA] block mb-1">MÓDULO DE QUÍMICA · GRADOS 10° Y 11° · SOLUCIONES ACUOSAS</span>
+            <h2 class="font-display text-2xl font-bold text-[#F2F5F7]">Escala de pH y Neutralización Ácido-Base</h2>
+          </div>
+          <span class="control-badge">pH = -log[H₃O⁺]</span>
+        </div>
+
+        <p class="font-mono text-xs sm:text-sm text-[#FFD166] bg-[#07111F]/80 p-3 rounded-lg border border-[#FFD166]/20 mb-6">
+          Pregunta orientadora: ¿Qué diferencia a nivel iónico un jugo de limón de un limpiador con amoníaco, y qué ocurre al mezclarlos gota a gota?
+        </p>
+
+        <!-- Canvas -->
+        <div class="rounded-xl overflow-hidden border border-[#4DEEEA]/20 mb-6">
+          <canvas id="ph-canvas" class="sim-canvas" height="280"></canvas>
+        </div>
+
+        <!-- Telemetría en vivo -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Valor de pH</span>
+            <span id="ph-telemetry-val" class="telemetry-val text-2xl">2.40</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Concentración [H⁺]</span>
+            <span id="ph-telemetry-h" class="telemetry-val text-sm">4.0 × 10⁻³ M</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Concentración [OH⁻]</span>
+            <span id="ph-telemetry-oh" class="telemetry-val text-sm">2.5 × 10⁻¹² M</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Clasificación</span>
+            <span id="ph-telemetry-type" class="telemetry-val text-xs text-[#FFD166]">ÁCIDA</span>
+          </div>
+        </div>
+
+        <!-- Controles -->
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1.5">Sustancia de prueba</label>
+            <select id="ph-substance-select" class="w-full bg-[#102A43] border border-[#4DEEEA]/30 rounded-lg p-2 text-sm text-[#F2F5F7] focus:outline-none">
+              <option value="bateria">Ácido de batería (pH 1.0)</option>
+              <option value="limon" selected>Jugo de limón (pH 2.4)</option>
+              <option value="cafe">Café negro (pH 5.0)</option>
+              <option value="leche">Leche entera (pH 6.6)</option>
+              <option value="agua">Agua destilada (pH 7.0)</option>
+              <option value="sangre">Sangre humana (pH 7.4)</option>
+              <option value="jabon">Jabón de manos (pH 9.5)</option>
+              <option value="amoniaco">Amoníaco limpiador (pH 11.0)</option>
+              <option value="lejia">Lejía concentrada (pH 13.0)</option>
+            </select>
+          </div>
+
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Volumen: 100 a 800 mL</label>
+            <input id="ph-vol-slider" type="range" min="100" max="800" step="50" value="400" class="sim-slider">
+          </div>
+
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Gotas de neutralizador: 0 a 30</label>
+            <input id="ph-drops-slider" type="range" min="0" max="30" step="1" value="0" class="sim-slider">
+          </div>
+        </div>
+      </div>
+
+      <!-- Ficha didáctica curricular -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="scientific-explanation-box p-6">
+          <h4 class="font-display text-lg font-bold text-[#4DEEEA] mb-2">Fundamento Químico</h4>
+          <p class="type-body text-sm text-[#E2E8F0] mb-3">
+            El pH cuantifica de manera logarítmica la concentración molar de iones hidronio [H₃O⁺]. Cada cambio de una unidad en la escala representa una variación de diez veces en la concentración de iones.
+          </p>
+          <div class="space-y-1 font-mono text-xs text-[#FFD166] bg-[#07111F]/70 p-3 rounded-lg border border-[#FFD166]/20">
+            <div>• pH = -log₁₀[H₃O⁺]</div>
+            <div>• Producto iónico del agua: Kw = [H₃O⁺]·[OH⁻] = 1,0 × 10⁻¹⁴</div>
+            <div>• pH + pOH = 14</div>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 border-l-4 border-l-[#4DEEEA]">
+          <h4 class="font-display text-lg font-bold text-[#4DEEEA] mb-2">Retos Didácticos para el Aula</h4>
+          <ul class="text-xs sm:text-sm text-[#E2E8F0] space-y-2 list-disc list-inside">
+            <li>Selecciona café negro (pH 5.0) y aumenta el volumen al doble con agua. ¿Puede la dilución volverlo alcalino?</li>
+            <li>Agrega gotas neutralizantes al ácido de batería hasta que el indicador vire a verde neutro (pH 7).</li>
+            <li>Investiga por qué el pH de la sangre humana debe permanecer estrictamente entre 7.35 y 7.45.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 5: LEY DE SNELL Y REFRACCIÓN (FÍSICA 9° Y 11°) -->
+    <div id="lab-panel-snell-optics" class="lab-sim-panel hidden space-y-8">
+      <div class="simulation-frame p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between border-b border-[#F2F5F7]/10 pb-4 mb-5 gap-3">
+          <div>
+            <span class="type-label text-[#FFD166] block mb-1">MÓDULO DE FÍSICA · GRADOS 9° Y 11° · ÓPTICA Y ONDAS</span>
+            <h2 class="font-display text-2xl font-bold text-[#F2F5F7]">Refracción de la Luz y Ley de Snell</h2>
+          </div>
+          <span class="control-badge">n₁·sin(θ₁) = n₂·sin(θ₂)</span>
+        </div>
+
+        <p class="font-mono text-xs sm:text-sm text-[#FFD166] bg-[#07111F]/80 p-3 rounded-lg border border-[#FFD166]/20 mb-6">
+          Pregunta orientadora: ¿Por qué un lápiz sumergido en agua parece quebrado y cómo viaja la luz por cables de fibra óptica sin escapar?
+        </p>
+
+        <!-- Canvas -->
+        <div class="rounded-xl overflow-hidden border border-[#FFD166]/20 mb-6">
+          <canvas id="snell-canvas" class="sim-canvas" height="280"></canvas>
+        </div>
+
+        <!-- Telemetría en vivo -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Ángulo incidente (θ₁)</span>
+            <span id="snell-telemetry-t1" class="telemetry-val">45°</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Ángulo refractado (θ₂)</span>
+            <span id="snell-telemetry-t2" class="telemetry-val">32.0°</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Medio 1</span>
+            <span id="snell-telemetry-n1" class="telemetry-val text-xs">Aire (n = 1.0)</span>
+          </div>
+          <div class="telemetry-card text-center">
+            <span class="telemetry-lbl block">Medio 2</span>
+            <span id="snell-telemetry-n2" class="telemetry-val text-xs">Agua (n = 1.33)</span>
+          </div>
+        </div>
+
+        <p id="snell-telemetry-status" class="font-mono text-xs text-[#FFD166] bg-[#07111F]/80 p-2.5 rounded-lg border border-[#FFD166]/25 mb-4">
+          La luz pasa a un medio ópticamente más denso y se desvía hacia la normal.
+        </p>
+
+        <!-- Controles -->
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1">Ángulo de rayo láser (0° a 85°)</label>
+            <input id="snell-angle-slider" type="range" min="0" max="85" value="45" class="sim-slider">
+          </div>
+
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1.5">Medio 1 (Superior)</label>
+            <select id="snell-m1-select" class="w-full bg-[#102A43] border border-[#FFD166]/30 rounded-lg p-2 text-sm text-[#F2F5F7] focus:outline-none">
+              <option value="aire" selected>Aire (n = 1.00)</option>
+              <option value="agua">Agua (n = 1.33)</option>
+              <option value="vidrio">Vidrio Crown (n = 1.52)</option>
+              <option value="diamante">Diamante (n = 2.42)</option>
+            </select>
+          </div>
+
+          <div class="bg-[#07111F]/60 p-3.5 rounded-xl border border-[#F2F5F7]/10">
+            <label class="font-mono text-xs text-[#CBD5E1] block mb-1.5">Medio 2 (Inferior)</label>
+            <select id="snell-m2-select" class="w-full bg-[#102A43] border border-[#FFD166]/30 rounded-lg p-2 text-sm text-[#F2F5F7] focus:outline-none">
+              <option value="aire">Aire (n = 1.00)</option>
+              <option value="agua" selected>Agua (n = 1.33)</option>
+              <option value="vidrio">Vidrio Crown (n = 1.52)</option>
+              <option value="diamante">Diamante (n = 2.42)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ficha didáctica curricular -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="scientific-explanation-box p-6">
+          <h4 class="font-display text-lg font-bold text-[#FFD166] mb-2">Fundamento Óptico</h4>
+          <p class="type-body text-sm text-[#E2E8F0] mb-3">
+            La velocidad de la luz disminuye al pasar a un medio más denso (v = c/n). Al entrar oblicuamente, la diferencia de velocidad entre los extremos del frente de onda curva la trayectoria del haz de luz.
+          </p>
+          <div class="space-y-1 font-mono text-xs text-[#4DEEEA] bg-[#07111F]/70 p-3 rounded-lg border border-[#4DEEEA]/20">
+            <div>• Ley de Snell: n₁ · sin(θ₁) = n₂ · sin(θ₂)</div>
+            <div>• Ángulo crítico: θ_c = arcsin(n₂ / n₁) (cuando n₁ > n₂)</div>
+            <div>• Si θ₁ > θ_c ocurre Reflexión Total Interna (principio de fibra óptica)</div>
+          </div>
+        </div>
+
+        <div class="glass-card p-6 border-l-4 border-l-[#FFD166]">
+          <h4 class="font-display text-lg font-bold text-[#FFD166] mb-2">Retos Didácticos para el Aula</h4>
+          <ul class="text-xs sm:text-sm text-[#E2E8F0] space-y-2 list-disc list-inside">
+            <li>Coloca Vidrio en el Medio 1 y Aire en el Medio 2. Incrementa el ángulo hasta 42°. ¿Qué ocurre con el rayo refractado?</li>
+            <li>¿Por qué el fondo de una piscina con agua clara se ve aparentemente más cerca de lo que está?</li>
+            <li>Prueba con Diamante (n = 2.42) saliendo a Aire. ¿Cuánto vale su ángulo crítico?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts de la aplicación (bundle compilado y módulos de desarrollo en src/) -->
+  <script src="dist/bundle.js"></script>
+</body>
+</html>
