@@ -382,9 +382,9 @@ class NotebookManager {
   }
 
   loadNotes() {
+    const raw = localStorage.getItem(this.storageKey);
+    if (!raw) return [];
     try {
-      const raw = localStorage.getItem(this.storageKey);
-      if (!raw) return [];
       return JSON.parse(raw);
     } catch (e) {
       console.error('Error al cargar notas:', e);
@@ -420,11 +420,7 @@ class NotebookManager {
   }
 
   persist() {
-    try {
-      localStorage.setItem(this.storageKey, JSON.stringify(this.notes));
-    } catch (e) {
-      console.warn('No se pudo persistir en localStorage:', e);
-    }
+    localStorage.setItem(this.storageKey, JSON.stringify(this.notes));
   }
 
   exportNotes() {
@@ -2761,26 +2757,14 @@ class AppController {
 
   filterLabSimulators() {
     const cards = document.querySelectorAll('[data-lab-sim-card]');
-    let activeVisible = false;
-    let firstVisibleId = null;
-
     cards.forEach((card) => {
-      const grade = card.getAttribute('data-lab-grade') || '';
-      const simId = card.getAttribute('data-select-lab-sim');
-      const matches = this.selectedGradeFilter === 'all' || grade.includes(this.selectedGradeFilter);
-
-      if (matches) {
+      const grade = card.getAttribute('data-lab-grade');
+      if (this.selectedGradeFilter === 'all' || grade.includes(this.selectedGradeFilter)) {
         card.style.display = 'block';
-        if (!firstVisibleId) firstVisibleId = simId;
-        if (simId === this.activeLabSim) activeVisible = true;
       } else {
         card.style.display = 'none';
       }
     });
-
-    if (!activeVisible && firstVisibleId) {
-      this.selectLabSimulator(firstVisibleId);
-    }
   }
 
   selectLabSimulator(simId) {

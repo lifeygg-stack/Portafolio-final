@@ -22,6 +22,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INDEX_PATH = os.path.join(BASE_DIR, "index.html")
 EDITORIAL_CSS = os.path.join(BASE_DIR, "src", "styles", "editorial.css")
 SIMULATORS_CSS = os.path.join(BASE_DIR, "src", "styles", "simulators.css")
+TAILWIND_CSS = os.path.join(BASE_DIR, "src", "styles", "tailwind-local.css")
 BUNDLE_JS = os.path.join(BASE_DIR, "dist", "bundle.js")
 CARAMELO_IMG = os.path.join(BASE_DIR, "assets", "images", "caramelo-escaso.jpg")
 
@@ -39,10 +40,15 @@ def load_prepared_html(initial_view="editorial", grade_focus="all"):
         css_editorial = f.read()
     with open(SIMULATORS_CSS, "r", encoding="utf-8") as f:
         css_simulators = f.read()
+    css_tailwind = ""
+    if os.path.exists(TAILWIND_CSS):
+        with open(TAILWIND_CSS, "r", encoding="utf-8") as f:
+            css_tailwind = f.read()
 
-    combined_css = f"<style>\n{css_editorial}\n{css_simulators}\n</style>"
+    combined_css = f"<style>\n{css_editorial}\n{css_simulators}\n{css_tailwind}\n</style>"
     html = html.replace('<link rel="stylesheet" href="src/styles/editorial.css">', combined_css)
     html = html.replace('<link rel="stylesheet" href="src/styles/simulators.css">', '')
+    html = html.replace('<link rel="stylesheet" href="src/styles/tailwind-local.css">', '')
 
     # Incrustar imagen en Base64
     if os.path.exists(CARAMELO_IMG):
@@ -60,23 +66,16 @@ def load_prepared_html(initial_view="editorial", grade_focus="all"):
     if initial_view == "lab":
         startup_script = f"""
         <script>
-          (function() {{
-            function applyStartupView() {{
-              setTimeout(() => {{
-                const labBtn = document.querySelector('[data-nav-view="lab"]');
-                if (labBtn) labBtn.click();
-                if ('{grade_focus}' !== 'all') {{
-                  const filterBtn = document.querySelector('[data-grade-tab="{grade_focus}"]');
-                  if (filterBtn) filterBtn.click();
-                }}
-              }}, 100);
-            }}
-            if (document.readyState === 'loading') {{
-              window.addEventListener('DOMContentLoaded', applyStartupView);
-            }} else {{
-              applyStartupView();
-            }}
-          }})();
+          window.addEventListener('DOMContentLoaded', () => {{
+            setTimeout(() => {{
+              const labBtn = document.querySelector('[data-nav-view="lab"]');
+              if (labBtn) labBtn.click();
+              if ('{grade_focus}' !== 'all') {{
+                const filterBtn = document.querySelector('[data-grade-filter="{grade_focus}"]');
+                if (filterBtn) filterBtn.click();
+              }}
+            }}, 200);
+          }});
         </script>
         """
 
@@ -84,14 +83,6 @@ def load_prepared_html(initial_view="editorial", grade_focus="all"):
     html = html.replace('<script src="dist/bundle.js"></script>', bundle_tag)
 
     return html
-
-
-def render_embedded_app(html_content: str, height: int = 950):
-    """Renderiza el entorno HTML usando st.iframe (Streamlit actual) con respaldo legacy."""
-    if hasattr(st, "iframe"):
-        st.iframe(html_content, width="stretch", height=height)
-    else:
-        components.html(html_content, height=height, scrolling=True)
 
 
 # --- PANEL LATERAL DE CONTROL DIDÁCTICO ---
@@ -122,9 +113,9 @@ with st.sidebar:
         )
         filtro_map = {
             "Todos los Grados": "all",
-            "Grado 9° (Gases y Óptica)": "9°",
-            "Grado 10° (Cinemática y pH)": "10°",
-            "Grado 11° (Energía y Órbitas)": "11°"
+            "Grado 9° (Gases y Óptica)": "9",
+            "Grado 10° (Cinemática y pH)": "10",
+            "Grado 11° (Energía y Órbitas)": "11"
         }
         active_filter = filtro_map[grado_filtro]
     else:
@@ -172,17 +163,17 @@ Esta plataforma articula 4 visiones de la ciencia:
     )
 
     st.markdown("---")
-    st.caption("Facultad de Educación · Universidad de Antioquia")
+    st.caption("Repositorio Git preparado para GitHub y Streamlit Cloud.")
 
 
 # --- CONTENIDO PRINCIPAL ---
 if vista == "Recorrido Editorial y Epistemológico":
     html_content = load_prepared_html(initial_view="editorial")
-    render_embedded_app(html_content, height=950)
+    components.html(html_content, height=950, scrolling=True)
 
 elif vista == "Laboratorio de Simuladores (Física y Química)":
     html_content = load_prepared_html(initial_view="lab", grade_focus=active_filter)
-    render_embedded_app(html_content, height=950)
+    components.html(html_content, height=950, scrolling=True)
 
 elif vista == "Matriz Pedagógica y Estándares MEN":
     st.title("📚 Matriz Pedagógica y Curricular")

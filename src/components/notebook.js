@@ -8,9 +8,9 @@ export class NotebookManager {
   }
 
   loadNotes() {
+    const raw = localStorage.getItem(this.storageKey);
+    if (!raw) return [];
     try {
-      const raw = localStorage.getItem(this.storageKey);
-      if (!raw) return [];
       return JSON.parse(raw);
     } catch (e) {
       console.error('Error al cargar notas:', e);
@@ -46,11 +46,7 @@ export class NotebookManager {
   }
 
   persist() {
-    try {
-      localStorage.setItem(this.storageKey, JSON.stringify(this.notes));
-    } catch (e) {
-      console.warn('No se pudo persistir en localStorage:', e);
-    }
+    localStorage.setItem(this.storageKey, JSON.stringify(this.notes));
   }
 
   exportNotes() {
