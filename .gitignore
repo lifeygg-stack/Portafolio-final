@@ -12,3 +12,8 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
+
+# Documentos de secuencia didáctica y carpeta auxiliar local
+secuencia-didactica.md
+secuencia-didactica.docx
+PortafolioEUDP/

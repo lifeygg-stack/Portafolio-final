@@ -350,14 +350,26 @@ class AppController {
 
   filterLabSimulators() {
     const cards = document.querySelectorAll('[data-lab-sim-card]');
+    let activeVisible = false;
+    let firstVisibleId = null;
+
     cards.forEach((card) => {
-      const grade = card.getAttribute('data-lab-grade');
-      if (this.selectedGradeFilter === 'all' || grade.includes(this.selectedGradeFilter)) {
+      const grade = card.getAttribute('data-lab-grade') || '';
+      const simId = card.getAttribute('data-select-lab-sim');
+      const matches = this.selectedGradeFilter === 'all' || grade.includes(this.selectedGradeFilter);
+
+      if (matches) {
         card.style.display = 'block';
+        if (!firstVisibleId) firstVisibleId = simId;
+        if (simId === this.activeLabSim) activeVisible = true;
       } else {
         card.style.display = 'none';
       }
     });
+
+    if (!activeVisible && firstVisibleId) {
+      this.selectLabSimulator(firstVisibleId);
+    }
   }
 
   selectLabSimulator(simId) {

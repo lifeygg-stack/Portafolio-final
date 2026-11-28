@@ -60,16 +60,23 @@ def load_prepared_html(initial_view="editorial", grade_focus="all"):
     if initial_view == "lab":
         startup_script = f"""
         <script>
-          window.addEventListener('DOMContentLoaded', () => {{
-            setTimeout(() => {{
-              const labBtn = document.querySelector('[data-nav-view="lab"]');
-              if (labBtn) labBtn.click();
-              if ('{grade_focus}' !== 'all') {{
-                const filterBtn = document.querySelector('[data-grade-filter="{grade_focus}"]');
-                if (filterBtn) filterBtn.click();
-              }}
-            }}, 200);
-          }});
+          (function() {{
+            function applyStartupView() {{
+              setTimeout(() => {{
+                const labBtn = document.querySelector('[data-nav-view="lab"]');
+                if (labBtn) labBtn.click();
+                if ('{grade_focus}' !== 'all') {{
+                  const filterBtn = document.querySelector('[data-grade-tab="{grade_focus}"]');
+                  if (filterBtn) filterBtn.click();
+                }}
+              }}, 100);
+            }}
+            if (document.readyState === 'loading') {{
+              window.addEventListener('DOMContentLoaded', applyStartupView);
+            }} else {{
+              applyStartupView();
+            }}
+          }})();
         </script>
         """
 
@@ -77,6 +84,14 @@ def load_prepared_html(initial_view="editorial", grade_focus="all"):
     html = html.replace('<script src="dist/bundle.js"></script>', bundle_tag)
 
     return html
+
+
+def render_embedded_app(html_content: str, height: int = 950):
+    """Renderiza el entorno HTML usando st.iframe (Streamlit actual) con respaldo legacy."""
+    if hasattr(st, "iframe"):
+        st.iframe(html_content, width="stretch", height=height)
+    else:
+        components.html(html_content, height=height, scrolling=True)
 
 
 # --- PANEL LATERAL DE CONTROL DIDÁCTICO ---
@@ -107,9 +122,9 @@ with st.sidebar:
         )
         filtro_map = {
             "Todos los Grados": "all",
-            "Grado 9° (Gases y Óptica)": "9",
-            "Grado 10° (Cinemática y pH)": "10",
-            "Grado 11° (Energía y Órbitas)": "11"
+            "Grado 9° (Gases y Óptica)": "9°",
+            "Grado 10° (Cinemática y pH)": "10°",
+            "Grado 11° (Energía y Órbitas)": "11°"
         }
         active_filter = filtro_map[grado_filtro]
     else:
@@ -157,17 +172,17 @@ Esta plataforma articula 4 visiones de la ciencia:
     )
 
     st.markdown("---")
-    st.caption("Repositorio Git preparado para GitHub y Streamlit Cloud.")
+    st.caption("Facultad de Educación · Universidad de Antioquia")
 
 
 # --- CONTENIDO PRINCIPAL ---
 if vista == "Recorrido Editorial y Epistemológico":
     html_content = load_prepared_html(initial_view="editorial")
-    components.html(html_content, height=950, scrolling=True)
+    render_embedded_app(html_content, height=950)
 
 elif vista == "Laboratorio de Simuladores (Física y Química)":
     html_content = load_prepared_html(initial_view="lab", grade_focus=active_filter)
-    components.html(html_content, height=950, scrolling=True)
+    render_embedded_app(html_content, height=950)
 
 elif vista == "Matriz Pedagógica y Estándares MEN":
     st.title("📚 Matriz Pedagógica y Curricular")
